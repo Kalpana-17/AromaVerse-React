@@ -2,7 +2,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import '../styles/navbar.css'
 import logo from '../assets/logo.png';
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useEffect, useState } from 'react';
 
 export const NavBar = () => {
@@ -41,14 +41,14 @@ export const NavBar = () => {
 
             <div className="collapse navbar-collapse" id="navbarNavAltMarkup">
                 <div className="navbar-nav nav-underline ms-auto text-center">
-                    <Link className="nav-link" id="home-nav" to="/">Home</Link>
-                    <Link className="nav-link" to="/store">AV's Coffee Store</Link>
-                    <Link className="nav-link" to="/contactUs">ContactUs</Link>
-                    <Link className="nav-link" to="/login">Login / Register</Link>
+                    <NavLink className="nav-link" id="home-nav" to="/">Home</NavLink>
+                    <NavLink className="nav-link" to="/store">AV's Coffee Store</NavLink>
+                    <NavLink className="nav-link" to="/contactUs">ContactUs</NavLink>
+                    <NavLink className="nav-link" to="/login">Login / Register</NavLink>
                     <button type="button" className="btn btn-success cart-btn d-flex gap-2 justify-content-center">
-                        <Link className="nav-link cart" style={{ color: "white" }} to="/cart">
+                        <NavLink className="nav-link cart" style={{ color: "white" }} to="/cart">
                             Cart
-                        </Link>
+                        </NavLink>
                         <span className="badge text-bg-danger cart-badge my-2" style={{fontSize: "16px", borderRadius: "50%"}}>
                             {count}
                         </span>

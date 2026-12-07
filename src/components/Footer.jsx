@@ -10,8 +10,8 @@ export const Footer = () => {
             <div className="container footer1 px-4 py-2"> 
                 <div className="container social-media">
                     <p>Connect and support us at</p>
-                    <a href="#"><img src={"https://img.icons8.com/3d-fluency/94/instagram-logo.png"} alt="instagram-logo"/></a>
-                    <a href="#"><img src={"https://img.icons8.com/3d-fluency/94/youtube-logo.png"} alt="youtube-logo"/></a>
+                    <a href="#"><img src="https://img.icons8.com/?size=100&id=Xy10Jcu1L2Su&format=png&color=000000" alt="instagram-logo"/></a>
+                    <a href="#"><img src="https://img.icons8.com/?size=100&id=19318&format=png&color=000000" alt="youtube-logo"/></a>
                     <a href="#"><img src={"https://img.icons8.com/ios-filled/100/228BE6/linkedin.png"} alt="linkedin-logo"/></a>
                     <a href="#"><img src={"https://img.icons8.com/ios-filled/100/twitterx.png"} alt="twitterx-logo"/></a>
                 </div>
