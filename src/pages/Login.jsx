@@ -4,12 +4,12 @@ import {Offer} from "../components/Offer"
 import { NavBar } from "../components/NavBar";
 import { Footer } from "../components/Footer";
 import logo from '../assets/logo.png';
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+    const navigate = useNavigate();
     
-    const users = JSON.parse(localStorage.getItem("users")) || {}
-    // Save users back to localStorage
-    function saveUsers() {
+    function saveUsers(users) {
         localStorage.setItem("users", JSON.stringify(users));
     }
 
@@ -20,8 +20,7 @@ const Login = () => {
         let username = document.getElementById("newUsername").value.trim();
         let pswd = document.getElementById("newPassword").value.trim();
         let confirmPswd = document.getElementById("checkPassword").value.trim();
-
-        console.log("Register attempt:", username, pswd, confirmPswd); // debug
+        const users = JSON.parse(localStorage.getItem("users")) || {};
 
         if (!username || !pswd) {
             alert("Please enter both username and password");
@@ -39,11 +38,9 @@ const Login = () => {
         }
 
         // Add new user
-        users[username] = pswd;
-        saveUsers();
+        saveUsers({ ...users, [username]: pswd });
 
         alert("User registered successfully!");
-        const navigate = useNavigate();
         navigate("/"); // redirect
     }
 
@@ -53,12 +50,11 @@ const Login = () => {
 
         let username = document.getElementById("username").value.trim();
         let pswd = document.getElementById("inputPassword").value.trim();
-
-        console.log("Login attempt:", username, pswd); // debug
+        const users = JSON.parse(localStorage.getItem("users")) || {};
 
         if (users[username] && users[username] === pswd) {
             alert("Login Successful!");
-            window.location.href = "index.html"; // redirect
+            navigate("/");
         } else {
             alert("Enter valid credentials!");
         }
@@ -72,7 +68,7 @@ const Login = () => {
       <div className="container login-form-container p-5">
         <h3 className="px-1">Login Here</h3>
         <p className="px-1">If new user, register <a href="#register-form-container">below</a></p>
-        <form className="login-form px-3" onSubmit="verifyUser(event)">
+        <form className="login-form px-3" onSubmit={verifyUser}>
             <div className="mb-3">
                 <label htmlFor="username" className="form-label">Enter your phone number or email address</label>
                 <input type="text" className="form-control" id="username" placeholder="example@example.com or +91 XXXXXXXXXX"/>
@@ -94,7 +90,7 @@ const Login = () => {
 
       <div className="container register-form-container px-5" id="register-form-container">
         <h3 className="px-1 my-4">Register Here as new user</h3>
-        <form  className="register-form px-3" onsubmit="addUser(event)">
+        <form  className="register-form px-3" onSubmit={addUser}>
             <div className="mb-3">
                 <label htmlFor="newUsername" className="form-label">Enter your phone number or email address *</label>
                 <input type="text" className="form-control" id="newUsername" placeholder="like example@example.com or +91 XXXXXXXXXX" required/>
