@@ -37,7 +37,7 @@ The website has the following pages:
 
 ## 🌐 Live Demo
 
-[https://YOUR-PROJECT-NAME.vercel.app](https://aroma-verse-react.vercel.app/)
+[https://aroma-verse-react.vercel.app](https://aroma-verse-react.vercel.app/)
 
 ## ⚡ Getting Started
 
